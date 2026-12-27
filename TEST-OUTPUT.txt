@@ -1,0 +1,14 @@
+PASS first execution runs the tool once and returns its result
+PASS retry after timeout returns stored result, no second email
+PASS 20 concurrent retries join one execution
+PASS same callId with different args is rejected, tool not run
+PASS same callId with a different tool is rejected
+PASS failed execution is not silently re-executed on retry
+PASS a genuinely new attempt uses a new callId and runs
+PASS different callIds are independent calls
+PASS missing callId is rejected before anything runs
+PASS documented limit: arg key order changes the fingerprint
+PASS negative control: naive retry really does double-execute
+PASS concurrent failure: all joiners see the same failure, one execution
+
+12/12 PASS
